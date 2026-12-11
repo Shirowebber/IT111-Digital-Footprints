@@ -711,6 +711,10 @@ p {
   margin-bottom: 0.25rem;
 }
 
+.footer-meta p span {
+  display: block;
+}
+
 .copyright {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding-top: 1rem;
