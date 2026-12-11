@@ -1,0 +1,758 @@
+/* ==========================================================================
+   STYLE.CSS - Digital Footprints Website (Nature & Peridot Theme)
+   --------------------------------------------------------------------------
+   TABLE OF CONTENTS:
+   1. CSS VARIABLES (Nature & Peridot Gem Color Palette)
+   2. GLOBAL RESET & BASE STYLES
+   3. CONTAINER & GRID UTILITIES
+   4. SITE HEADER & NAVIGATION BAR
+   5. BUTTONS & LINK STYLES
+   6. HERO BANNERS (Home & Page Headers)
+   7. CARDS & CONTENT BOXES
+   8. SPECIAL COMPONENTS (Quote, THINK Card, Checklist)
+   9. SITE FOOTER
+   10. RESPONSIVE DESIGN (Mobile Friendly Adjustments)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. CSS VARIABLES
+   --------------------------------------------------------------------------
+   Peridot gemstone and nature-inspired color palette.
+   ========================================================================== */
+:root {
+  --primary-green: #6ca12b;      /* Peridot gem green - primary accent for buttons & icons */
+  --primary-dark: #527c20;       /* Darker peridot green for hover states */
+  --forest-heading: #1b331e;     /* Deep forest green for titles and main headings */
+  --text-dark: #243326;          /* Dark leafy charcoal for body text */
+  --text-muted: #5c7060;         /* Muted sage green text */
+  --bg-light: #f2f7f0;           /* Soft pale peridot section background */
+  --border-color: #dce8db;       /* Soft natural border color for cards */
+  --white: #ffffff;              /* Pure white */
+}
+
+
+/* ==========================================================================
+   2. GLOBAL RESET & BASE STYLES
+   --------------------------------------------------------------------------
+   Standard rules for consistent spacing and default fonts across browsers.
+   ========================================================================== */
+
+/* Includes padding and borders in the width calculation of all elements */
+* {
+  box-sizing: border-box;
+}
+
+/* Enable smooth scrolling when clicking anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Base Body Styles */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif; /* Clean, standard web font */
+  color: var(--text-dark);
+  background-color: var(--white);
+  line-height: 1.6;
+}
+
+/* Headings Typography */
+h1, h2, h3 {
+  color: var(--forest-heading);
+  margin-top: 0;
+  line-height: 1.2;
+}
+
+h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+h2 { font-size: 1.8rem; margin-bottom: 0.75rem; }
+h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+
+/* Highlighted green span text in headings */
+h1 span, h2 span {
+  color: var(--primary-green);
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+/* Eyebrow Label Text above Headings */
+.eyebrow {
+  color: var(--primary-green);
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+
+/* ==========================================================================
+   3. CONTAINER & GRID UTILITIES
+   --------------------------------------------------------------------------
+   Classes used to format content margins and grid structures.
+   ========================================================================== */
+
+/* Centered Container box that prevents content from stretching too wide */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Narrow container variant for text-focused hero sections */
+.narrow {
+  max-width: 800px;
+}
+
+/* General Section Spacing */
+.section {
+  padding: 4rem 0;
+}
+
+/* Tinted Background for alternating sections */
+.tinted {
+  background-color: var(--bg-light);
+}
+
+/* Centered Section Heading text alignment */
+.section-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 2.5rem auto;
+}
+
+.section-heading.align-left {
+  text-align: left;
+  margin-left: 0;
+}
+
+/* Flexible Grid Layouts */
+.card-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.card-grid.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card-grid.two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Two-column layout split */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+
+/* ==========================================================================
+   4. SITE HEADER & NAVIGATION BAR
+   --------------------------------------------------------------------------
+   Sticky header at the top of the webpage.
+   ========================================================================== */
+.site-header {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100; /* Keeps header above other elements on scroll */
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 50px;
+}
+
+/* Logo Brand Styling */
+.brand {
+  display: inline-block;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: var(--forest-heading);
+}
+
+/* Brand Square Badge "DF" - Peridot Green */
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background-color: var(--primary-green);
+  color: var(--white);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+/* Navigation Links Container */
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* Navigation Link Items */
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.5rem 0;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+/* Active Page & Hover Effect on Links */
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary-green);
+  border-bottom-color: var(--primary-green);
+}
+
+
+/* ==========================================================================
+   5. BUTTONS & LINK STYLES
+   --------------------------------------------------------------------------
+   Re-usable button classes for calls to action.
+   ========================================================================== */
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 6px;
+  text-align: center;
+  transition: background-color 0.2s;
+}
+
+/* Peridot Green Primary Button */
+.button-primary {
+  background-color: var(--primary-green);
+  color: var(--white);
+}
+
+.button-primary:hover {
+  background-color: var(--primary-dark);
+}
+
+/* Dark Forest Button */
+.button-dark {
+  background-color: var(--forest-heading);
+  color: var(--white);
+  margin-top: 1rem;
+}
+
+.button-dark:hover {
+  background-color: var(--text-dark);
+}
+
+/* Border Outline Button */
+.button-outline {
+  border: 2px solid var(--primary-green);
+  color: var(--primary-green);
+  background-color: transparent;
+}
+
+.button-outline:hover {
+  background-color: var(--bg-light);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+
+/* ==========================================================================
+   6. HERO BANNERS
+   --------------------------------------------------------------------------
+   Top section on main pages.
+   ========================================================================== */
+
+/* Home Page Hero Section */
+.hero {
+  background-color: var(--bg-light);
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-text {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+/* Hero Preview Card on Home Page */
+.hero-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  background-color: var(--primary-green);
+  color: var(--white);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1rem auto;
+  font-weight: bold;
+}
+
+.profile-tags {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.profile-tags span {
+  background-color: var(--bg-light);
+  color: var(--text-muted);
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+/* Inner Pages Banner (Digital Footprints & Reputation Pages) */
+.page-hero {
+  background-color: var(--bg-light);
+  padding: 3.5rem 0;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+
+/* ==========================================================================
+   7. CARDS & CONTENT BOXES
+   --------------------------------------------------------------------------
+   Card elements for displaying structured info.
+   ========================================================================== */
+
+/* Info Cards (3 Columns on Home) */
+.info-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  padding: 1.75rem;
+  border-radius: 10px;
+}
+
+.card-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.info-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+/* Active & Passive Footprint Cards */
+.type-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  padding: 2rem;
+  border-radius: 10px;
+}
+
+.active-type {
+  border-top: 4px solid var(--primary-green);
+}
+
+.passive-type {
+  border-top: 4px solid #3b824c; /* Moss/Forest green accent */
+}
+
+.type-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.type-icon {
+  font-size: 1.5rem;
+}
+
+.type-label {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: var(--text-muted);
+}
+
+/* List with check icons inside cards */
+.check-list {
+  padding-left: 1.2rem;
+  margin: 0;
+  color: var(--text-dark);
+}
+
+.check-list li {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.small-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 1rem;
+}
+
+/* Everyday Examples Grid */
+.example-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.example-item {
+  display: flex;
+  gap: 1rem;
+  background-color: var(--white);
+  padding: 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.item-num {
+  font-weight: bold;
+  color: var(--primary-green);
+  font-size: 1.1rem;
+}
+
+.example-item p {
+  color: var(--text-muted);
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+/* Objective & Step List Styling */
+.objective-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.objective-list li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.step-num {
+  font-weight: bold;
+  color: var(--primary-green);
+}
+
+/* 5 Steps for Online Reputation */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.step {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+.step-number {
+  background-color: var(--bg-light);
+  color: var(--primary-green);
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 1.1rem;
+}
+
+
+/* ==========================================================================
+   8. SPECIAL COMPONENTS
+   --------------------------------------------------------------------------
+   Quote cards, impact panel, THINK check, and interactive checklist.
+   ========================================================================== */
+
+/* Quote Card */
+.quote-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  padding: 2rem;
+  border-radius: 12px;
+}
+
+.quote-mark {
+  font-size: 3rem;
+  color: var(--primary-green);
+  line-height: 1;
+}
+
+.quote-caption {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 0.5rem;
+}
+
+/* Impact Panel */
+.impact-panel {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem;
+  border-radius: 10px;
+}
+
+.impact-row {
+  display: flex;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.impact-row:last-child {
+  border-bottom: none;
+}
+
+.impact-icon {
+  font-weight: bold;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background-color: var(--bg-light);
+}
+
+.positive .impact-icon { background-color: #d1e7dd; color: #0f5132; }
+.caution .impact-icon { background-color: #fff3cd; color: #664d03; }
+.neutral .impact-icon { background-color: #e2e3e5; color: #41464b; }
+
+.impact-row p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Next Banner Container */
+.next-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-light);
+  padding: 1.5rem 2rem;
+  border-radius: 10px;
+  margin-top: 3rem;
+}
+
+/* THINK Card */
+.think-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.think-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.think-letter {
+  width: 32px;
+  height: 32px;
+  background-color: var(--primary-green);
+  color: var(--white);
+  font-weight: bold;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+}
+
+/* Interactive Checklist Box */
+.checklist-box {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem 2rem;
+  border-radius: 10px;
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.checklist-box label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.checklist-box label:last-child {
+  border-bottom: none;
+}
+
+.checklist-box input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary-green);
+}
+
+
+/* ==========================================================================
+   9. REFERENCES LIST
+   --------------------------------------------------------------------------
+   References section at bottom of reputation.html
+   ========================================================================== */
+.references-section {
+  background-color: var(--bg-light);
+}
+
+.reference-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.reference-list li {
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  padding: 1.25rem;
+  border-radius: 8px;
+}
+
+.reference-list a {
+  color: var(--primary-green);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.reference-list a:hover {
+  text-decoration: underline;
+}
+
+.reference-list span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+}
+
+
+/* ==========================================================================
+   10. SITE FOOTER
+   --------------------------------------------------------------------------
+   Footer styling at the bottom of every page.
+   ========================================================================== */
+.site-footer {
+  background-color: var(--forest-heading);
+  color: #b7cbba;
+  padding: 2.5rem 0 1.5rem 0;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.footer-brand {
+  color: var(--white);
+}
+
+.footer-meta {
+  text-align: right;
+  font-size: 0.9rem;
+}
+
+.footer-meta p {
+  margin-bottom: 0.25rem;
+}
+
+.copyright {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1rem;
+  font-size: 0.8rem;
+  color: #8fa692;
+  text-align: center;
+}
+
+
+/* ==========================================================================
+   11. RESPONSIVE DESIGN (MEDIA QUERIES)
+   --------------------------------------------------------------------------
+   Adjusts layout for smaller screen sizes (tablets and phones).
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Navigation wraps into column layout on small screens */
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 0;
+    gap: 0.75rem;
+  }
+
+  /* Two-column grids drop to 1 column on smaller screens */
+  .hero-grid,
+  .card-grid.three,
+  .card-grid.two,
+  .split,
+  .example-grid,
+  .reference-list {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .next-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .footer-meta {
+    text-align: left;
+  }
+}
