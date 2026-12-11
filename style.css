@@ -719,9 +719,8 @@ p {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding-top: 1rem;
   font-size: 0.8rem;
-  color: var(--text-dark);
+  color: #b7cbba;
   text-align: center;
-  margin-top: 2rem;
 }
 
 
