@@ -723,6 +723,7 @@ p {
   color: #b7cbba;
   text-align: center;
   background-color: var(--forest-heading);
+  width: 100%;
 }
 
 
