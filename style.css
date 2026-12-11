@@ -690,6 +690,7 @@ p {
 .footer-content {
   display: flex;
   justify-content: space-between;
+   
   align-items: flex-start;
   margin-bottom: 1.5rem;
 }
@@ -704,6 +705,9 @@ p {
 }
 
 .footer-meta p {
+  margin-bottom: 0.25rem;
+  display: flex;
+  flex-direction: column;
   margin-bottom: 0.25rem;
 }
 
