@@ -707,12 +707,12 @@ p {
 .footer-meta p {
   margin-bottom: 0.25rem;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   margin-bottom: 0.25rem;
 }
 
 .footer-meta p span {
-  display: inline;
+  display: block;
 }
 
 .copyright {
